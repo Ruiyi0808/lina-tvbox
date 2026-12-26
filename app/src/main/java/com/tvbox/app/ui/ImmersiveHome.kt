@@ -1,4 +1,4 @@
-﻿package com.tvbox.app.ui
+package com.tvbox.app.ui
 
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.activity.compose.BackHandler
@@ -382,7 +382,7 @@ internal fun ImmersiveHomeScreen(state: TvBoxUiState, actions: TvBoxViewModel) {
             },
     ) {
         val columns = immersiveColumns(maxWidth)
-        val heroHeight = maxHeight
+        val heroHeight = if (maxWidth < 600.dp) maxHeight * 0.66f else maxHeight * 0.88f
         LazyColumn(
             state = listState, modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(bottom = 16.dp),
@@ -532,10 +532,10 @@ private fun ImmersiveTopNavigation(
                     .then(if (index == 0) Modifier.focusRequester(firstFocusRequester) else Modifier)
                     .onFocusChanged { focused = it.isFocused || it.hasFocus }
                     .clip(RoundedCornerShape(20.dp))
-                    .background(if (focused || index == 0) Color(0xFF17382A) else Color.Transparent)
+                    .background(if (focused || index == 0) Color(0xFF2A1530) else Color.Transparent)
                     .border(
                         width = if (focused) 2.dp else 1.dp,
-                        color = if (focused) Color(0xFF39DD87) else Color.Transparent,
+                        color = if (focused) Color(0xFFE50914) else Color.Transparent,
                         shape = RoundedCornerShape(20.dp),
                     )
                     .clickable {
@@ -547,7 +547,7 @@ private fun ImmersiveTopNavigation(
                 Text(
                     text = label,
                     modifier = itemModifier,
-                    color = if (focused || index == 0) Color(0xFF39DD87) else Color.White.copy(alpha = 0.88f),
+                    color = if (focused || index == 0) Color(0xFFFF2E3B) else Color.White.copy(alpha = 0.88f),
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = if (focused || index == 0) {
                         androidx.compose.ui.text.font.FontWeight.Bold

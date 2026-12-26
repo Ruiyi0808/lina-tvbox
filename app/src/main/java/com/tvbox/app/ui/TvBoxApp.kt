@@ -1,4 +1,4 @@
-﻿package com.tvbox.app.ui
+package com.tvbox.app.ui
 
 import android.view.KeyEvent as AndroidKeyEvent
 import android.graphics.Bitmap
@@ -82,6 +82,7 @@ import com.tvbox.app.domain.Category
 import com.tvbox.app.domain.HomeCatalogFilters
 import com.tvbox.app.domain.homeCatalogKind
 import com.tvbox.app.domain.AiProviders
+import com.tvbox.app.domain.DeviceMode
 import com.tvbox.app.domain.TvTheme
 import com.tvbox.app.ui.components.AppHeader
 import com.tvbox.app.ui.components.AppNavigationRail
@@ -141,6 +142,23 @@ fun TvBoxApp(
                         actions = actions,
                     )
                 }
+            }
+        } else if (state.appSettingsLoaded && state.appSettings.deviceMode == DeviceMode.Mobile &&
+            state.screen in setOf(
+                TvScreen.Home, TvScreen.ImmersiveCatalog, TvScreen.History,
+                TvScreen.Search, TvScreen.AiRecommend, TvScreen.Live,
+                TvScreen.PlatformLive, TvScreen.Settings,
+            )
+        ) {
+            Column(modifier = Modifier.fillMaxSize()) {
+                Box(modifier = Modifier.weight(1f)) {
+                    TvBoxScreen(
+                        holder = screenStateHolder,
+                        state = state,
+                        actions = actions,
+                    )
+                }
+                LinaBottomNavigation(state = state, actions = actions)
             }
         } else {
             TvBoxScreen(
@@ -880,13 +898,13 @@ internal fun SettingsActionButton(
         color = when {
             !enabled -> MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f)
             focused -> MaterialTheme.colorScheme.primary
-            selected -> TvColors.AccentSoft
+            selected -> TvColors.Accent
             else -> TvColors.Surface
         },
         contentColor = when {
             !enabled -> MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f)
             focused -> MaterialTheme.colorScheme.onPrimary
-            selected -> TvColors.AccentStrong
+            selected -> Color.White
             else -> MaterialTheme.colorScheme.onSurface
         },
         tonalElevation = if (focused) 8.dp else 0.dp,
@@ -1280,4 +1298,52 @@ internal fun createQrBitmap(content: String, size: Int): Bitmap {
         }
     }
     return Bitmap.createBitmap(pixels, size, size, Bitmap.Config.ARGB_8888)
+}
+
+
+@Composable
+private fun LinaBottomNavigation(state: TvBoxUiState, actions: TvBoxViewModel) {
+    val entries = listOf(
+        Triple("首页", "⌂", state.screen == TvScreen.Home || state.screen == TvScreen.ImmersiveCatalog) to actions::openHome,
+        Triple("搜索", "⌕", state.screen == TvScreen.Search || state.screen == TvScreen.AiRecommend) to actions::openSearch,
+        Triple("直播", "▶", state.screen == TvScreen.Live || state.screen == TvScreen.PlatformLive) to actions::openLive,
+        Triple("历史", "◷", state.screen == TvScreen.History) to actions::openHistory,
+        Triple("我的", "☰", state.screen == TvScreen.Settings) to actions::openSettings,
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Color(0xFF101018))
+            .padding(horizontal = 8.dp, vertical = 6.dp)
+            .windowInsetsPadding(WindowInsets.safeDrawing),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        entries.forEach { (entry, open) ->
+            val (label, glyph, selected) = entry
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .clip(RoundedCornerShape(14.dp))
+                    .background(if (selected) Color(0xFF2A1530) else Color.Transparent)
+                    .clickable(onClick = open)
+                    .padding(vertical = 6.dp),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.spacedBy(2.dp),
+            ) {
+                Text(
+                    text = glyph,
+                    color = if (selected) Color(0xFFE50914) else Color.White.copy(alpha = 0.62f),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
+                Text(
+                    text = label,
+                    color = if (selected) Color.White else Color.White.copy(alpha = 0.62f),
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+                )
+            }
+        }
+    }
 }

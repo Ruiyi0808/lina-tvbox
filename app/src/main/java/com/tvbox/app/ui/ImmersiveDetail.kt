@@ -1,4 +1,4 @@
-﻿package com.tvbox.app.ui
+package com.tvbox.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
@@ -140,8 +140,9 @@ private fun ImmersiveDetailContent(state: TvBoxUiState, actions: TvBoxViewModel,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         SettingsActionButton(
-                            text = if (resume == null) "立即播放" else resumeEpisode?.let { "继续$it" } ?: "继续观看",
+                            text = if (resume == null) "▶  立即播放" else resumeEpisode?.let { "继续$it" } ?: "继续观看",
                             enabled = resume != null || source?.episodes?.isNotEmpty() == true,
+                            selected = true,
                             onClick = {
                                 if (resume == null) actions.openPlayer(state.selectedSourceIndex, state.selectedEpisodeIndex)
                                 else actions.resumeHistory(resume, state.detailReturnScreen)

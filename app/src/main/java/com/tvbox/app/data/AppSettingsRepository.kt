@@ -44,7 +44,7 @@ class SharedAppSettingsRepository(context: Context) : AppSettingsRepository {
             customVideoApiLines = readCustomVideoApiLines(),
             useDefaultVideoSources = prefs.getBoolean(KEY_USE_DEFAULT_VIDEO_SOURCES, true),
             showDoubanHot = prefs.getBoolean(KEY_SHOW_DOUBAN_HOT, true),
-            theme = TvTheme.fromStorageKey(prefs.getString(KEY_THEME, TvTheme.Default.storageKey)),
+            theme = TvTheme.fromStorageKey(prefs.getString(KEY_THEME, TvTheme.Immersive.storageKey)),
             fontScale = TvFontScale.fromStorageKey(prefs.getString(KEY_FONT_SCALE, TvFontScale.Normal.storageKey)),
             showShortcutKeyHints = prefs.getBoolean(KEY_SHOW_SHORTCUT_KEY_HINTS, true),
             aiProviderId = aiProviderId,

@@ -1,4 +1,4 @@
-﻿package com.tvbox.app.ui.theme
+package com.tvbox.app.ui.theme
 
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
@@ -36,37 +36,37 @@ data class TvColorTokens(
 )
 
 private val DefaultTokens = TvColorTokens(
-    background = Color(0xFF121212),
-    surface = Color(0xFF181818),
-    surfaceRaised = Color(0xFF252525),
-    surfaceOverlay = Color(0xE6181818),
-    border = Color(0x664D4D4D),
+    background = Color(0xFF0A0A0F),
+    surface = Color(0xFF16161F),
+    surfaceRaised = Color(0xFF1E1E2A),
+    surfaceOverlay = Color(0xE616161F),
+    border = Color(0x33FFFFFF),
     textPrimary = Color.White,
     textSecondary = Color(0xFFB3B3B3),
     textTertiary = Color(0xFF888888),
-    accent = Color(0xFF1ED760),
-    accentStrong = Color(0xFF1DB954),
-    accentSoft = Color(0x331ED760),
+    accent = Color(0xFFE50914),
+    accentStrong = Color(0xFFFF2E3B),
+    accentSoft = Color(0x332A1530),
     focusRing = Color.White,
-    success = Color(0xFF1ED760),
+    success = Color(0xFF2ECC71),
     warning = Color(0xFFFFA42B),
     danger = Color(0xFFF3727F),
 )
 
 private val CinemaTokens = TvColorTokens(
-    background = Color(0xFF080B0B),
-    surface = Color(0xFF121716),
-    surfaceRaised = Color(0xFF1A211E),
+    background = Color(0xFF0A0A0F),
+    surface = Color(0xFF16161F),
+    surfaceRaised = Color(0xFF1E1E2A),
     surfaceOverlay = Color(0xCC0C1110),
     border = Color(0x3357635C),
     textPrimary = Color(0xFFF5F8F6),
     textSecondary = Color(0xFFA6B0AA),
     textTertiary = Color(0xFF7D8982),
-    accent = Color(0xFF29E68C),
-    accentStrong = Color(0xFF55F0A1),
-    accentSoft = Color(0x2229E68C),
+    accent = Color(0xFFE50914),
+    accentStrong = Color(0xFFFF2E3B),
+    accentSoft = Color(0x332A1530),
     focusRing = Color(0xFFF7FAF8),
-    success = Color(0xFF55F0A1),
+    success = Color(0xFF2ECC71),
     warning = Color(0xFFFFC857),
     danger = Color(0xFFFF7171),
 )
@@ -141,10 +141,10 @@ object TvLayout {
 }
 
 object TvDimens {
-    val PageHorizontalPadding = 28.dp
+    val PageHorizontalPadding = 16.dp
     val PageVerticalPadding = 24.dp
     val SectionGap = 16.dp
-    val CardRadius = 12.dp
+    val CardRadius = 16.dp
     val FocusScale = 1.04f
 }
 
@@ -156,8 +156,8 @@ private fun colorScheme(tokens: TvColorTokens): ColorScheme = darkColorScheme(
     background = tokens.background,
     surface = tokens.surface,
     surfaceVariant = tokens.surfaceRaised,
-    onPrimary = Color(0xFF06130A),
-    onPrimaryContainer = Color(0xFF06130A),
+    onPrimary = Color.White,
+    onPrimaryContainer = Color.White,
     onSecondary = Color(0xFF07182E),
     onTertiary = Color(0xFF241300),
     onBackground = tokens.textPrimary,
