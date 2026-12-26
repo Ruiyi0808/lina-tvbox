@@ -99,8 +99,8 @@ private fun ImmersiveCatalogContent(catalog: ImmersiveCatalogState, state: TvBox
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Text(
-                            text = catalog.shelf.catalogTitle, color = ImmersiveText,
-                            style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black,
+                            text = if (catalog.shelf == ImmersiveShelf.All) "目录" else catalog.shelf.catalogTitle, color = ImmersiveText,
+                            style = MaterialTheme.typography.headlineLarge, fontWeight = FontWeight.Black,
                         )
                         SettingsActionButton("返回首页", { actions.goBack() }, modifier = Modifier.focusRequester(backFocus))
                     }

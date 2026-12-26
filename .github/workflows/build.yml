@@ -30,6 +30,6 @@ jobs:
       - name: Publish APK to release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: lina5-${{ github.run_number }}
-          name: Lina影视 v5 (build ${{ github.run_number }})
+          tag_name: lina6-${{ github.run_number }}
+          name: Lina影视 v6 (build ${{ github.run_number }})
           files: app/build/outputs/apk/debug/*.apk

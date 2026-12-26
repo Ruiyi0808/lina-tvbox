@@ -33,7 +33,7 @@ import java.util.Locale
 private val BeijingClockFormat = DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)
     .withZone(ZoneId.of("Asia/Shanghai"))
 private val ProgressTrackColor = Color(0xFF8B9195).copy(alpha = 0.72f)
-private val ProgressPlayedColor = Color(0xFFE50914)
+private val ProgressPlayedColor = Color(0xFF6C63FF)
 
 @Composable
 internal fun PlaybackBeijingClock(modifier: Modifier = Modifier) {

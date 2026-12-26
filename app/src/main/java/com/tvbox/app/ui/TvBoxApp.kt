@@ -1304,16 +1304,16 @@ internal fun createQrBitmap(content: String, size: Int): Bitmap {
 @Composable
 private fun LinaBottomNavigation(state: TvBoxUiState, actions: TvBoxViewModel) {
     val entries = listOf(
-        Triple("首页", "⌂", state.screen == TvScreen.Home || state.screen == TvScreen.ImmersiveCatalog) to actions::openHome,
+        Triple("首页", "⌂", state.screen == TvScreen.Home) to actions::openHome,
+        Triple("目录", "▦", state.screen == TvScreen.ImmersiveCatalog) to { actions.openImmersiveCatalog(ImmersiveShelf.All, null) },
         Triple("搜索", "⌕", state.screen == TvScreen.Search || state.screen == TvScreen.AiRecommend) to actions::openSearch,
-        Triple("直播", "▶", state.screen == TvScreen.Live || state.screen == TvScreen.PlatformLive) to actions::openLive,
-        Triple("历史", "◷", state.screen == TvScreen.History) to actions::openHistory,
-        Triple("我的", "☰", state.screen == TvScreen.Settings) to actions::openSettings,
+        Triple("收藏", "♡", state.screen == TvScreen.History) to actions::openHistory,
+        Triple("设置", "⚙", state.screen == TvScreen.Settings) to actions::openSettings,
     )
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .background(Color(0xFF101018))
+            .background(Color(0xFF05060A))
             .padding(horizontal = 8.dp, vertical = 6.dp)
             .windowInsetsPadding(WindowInsets.safeDrawing),
         horizontalArrangement = Arrangement.SpaceEvenly,
@@ -1325,7 +1325,6 @@ private fun LinaBottomNavigation(state: TvBoxUiState, actions: TvBoxViewModel) {
                 modifier = Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(14.dp))
-                    .background(if (selected) Color(0xFF2A1530) else Color.Transparent)
                     .clickable(onClick = open)
                     .padding(vertical = 6.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -1333,13 +1332,13 @@ private fun LinaBottomNavigation(state: TvBoxUiState, actions: TvBoxViewModel) {
             ) {
                 Text(
                     text = glyph,
-                    color = if (selected) Color(0xFFE50914) else Color.White.copy(alpha = 0.62f),
+                    color = if (selected) Color(0xFF7B61FF) else Color.White.copy(alpha = 0.55f),
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
                 )
                 Text(
                     text = label,
-                    color = if (selected) Color.White else Color.White.copy(alpha = 0.62f),
+                    color = if (selected) Color(0xFF7B61FF) else Color.White.copy(alpha = 0.55f),
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
                 )

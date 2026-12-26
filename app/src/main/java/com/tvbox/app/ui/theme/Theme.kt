@@ -36,17 +36,17 @@ data class TvColorTokens(
 )
 
 private val DefaultTokens = TvColorTokens(
-    background = Color(0xFF0A0A0F),
-    surface = Color(0xFF16161F),
-    surfaceRaised = Color(0xFF1E1E2A),
-    surfaceOverlay = Color(0xE616161F),
+    background = Color(0xFF05060A),
+    surface = Color(0xFF12121A),
+    surfaceRaised = Color(0xFF1C1C22),
+    surfaceOverlay = Color(0xE612121A),
     border = Color(0x33FFFFFF),
     textPrimary = Color.White,
     textSecondary = Color(0xFFB3B3B3),
     textTertiary = Color(0xFF888888),
-    accent = Color(0xFFE50914),
-    accentStrong = Color(0xFFFF2E3B),
-    accentSoft = Color(0x332A1530),
+    accent = Color(0xFF6C63FF),
+    accentStrong = Color(0xFF7B61FF),
+    accentSoft = Color(0x336C63FF),
     focusRing = Color.White,
     success = Color(0xFF2ECC71),
     warning = Color(0xFFFFA42B),
@@ -54,17 +54,17 @@ private val DefaultTokens = TvColorTokens(
 )
 
 private val CinemaTokens = TvColorTokens(
-    background = Color(0xFF0A0A0F),
-    surface = Color(0xFF16161F),
-    surfaceRaised = Color(0xFF1E1E2A),
-    surfaceOverlay = Color(0xCC0C1110),
-    border = Color(0x3357635C),
+    background = Color(0xFF05060A),
+    surface = Color(0xFF12121A),
+    surfaceRaised = Color(0xFF1C1C22),
+    surfaceOverlay = Color(0xCC05060A),
+    border = Color(0x3326262F),
     textPrimary = Color(0xFFF5F8F6),
-    textSecondary = Color(0xFFA6B0AA),
-    textTertiary = Color(0xFF7D8982),
-    accent = Color(0xFFE50914),
-    accentStrong = Color(0xFFFF2E3B),
-    accentSoft = Color(0x332A1530),
+    textSecondary = Color(0xFF9A9AB0),
+    textTertiary = Color(0xFF6E6E82),
+    accent = Color(0xFF6C63FF),
+    accentStrong = Color(0xFF7B61FF),
+    accentSoft = Color(0x336C63FF),
     focusRing = Color(0xFFF7FAF8),
     success = Color(0xFF2ECC71),
     warning = Color(0xFFFFC857),
@@ -144,7 +144,7 @@ object TvDimens {
     val PageHorizontalPadding = 16.dp
     val PageVerticalPadding = 24.dp
     val SectionGap = 16.dp
-    val CardRadius = 16.dp
+    val CardRadius = 20.dp
     val FocusScale = 1.04f
 }
 

@@ -60,13 +60,15 @@ import com.tvbox.app.ui.components.historyDeleteActions
 import com.tvbox.app.ui.components.rememberDoubanPosterRequest
 import com.tvbox.app.ui.theme.TvDimens
 
-internal val ImmersiveBackground = Color(0xFF0A0A0F)
-internal val ImmersiveSurface = Color(0xFF16161F)
+internal val ImmersiveBackground = Color(0xFF05060A)
+internal val ImmersiveSurface = Color(0xFF12121A)
 internal val ImmersiveText = Color(0xFFF0F3F4)
 internal val ImmersiveMuted = Color(0xFFAAB7BD)
-private val ImmersiveBorder = Color(0xFF344148)
-private val ImmersiveAccent = Color(0xFFE50914)
-private val ImmersiveSelection = Color(0xFF2A1530)
+private val ImmersiveBorder = Color(0xFF26262F)
+internal val ImmersiveCapsule = Color(0xFF1C1C22)
+internal val ImmersiveRating = Color(0xFF2ECC71)
+private val ImmersiveAccent = Color(0xFF6C63FF)
+private val ImmersiveSelection = Color(0xFF26224A)
 
 internal class ImmersiveCatalogItem(
     val key: String,
@@ -98,7 +100,10 @@ internal fun ImmersiveHero(
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxWidth()
-            .height(height),
+            .padding(horizontal = 16.dp, vertical = 12.dp)
+            .height(height)
+            .clip(RoundedCornerShape(28.dp))
+            .background(ImmersiveSurface),
     ) {
         val compact = maxWidth < 480.dp
         val showSummary = maxHeight > 330.dp
@@ -127,6 +132,28 @@ internal fun ImmersiveHero(
                 Text("L", color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black)
             }
             Text("Lina影视", color = Color.White, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black)
+        }
+        if (entry != null) {
+            Text(
+                text = entry.status.ifBlank { "推荐" },
+                modifier = Modifier.align(Alignment.TopEnd).padding(16.dp)
+                    .clip(RoundedCornerShape(999.dp)).background(ImmersiveCapsule.copy(alpha = 0.85f))
+                    .padding(horizontal = 12.dp, vertical = 6.dp),
+                color = Color.White, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            Row(
+                modifier = Modifier.align(Alignment.BottomEnd).padding(end = 18.dp, bottom = 18.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                entries.forEachIndexed { index, _ ->
+                    Box(
+                        Modifier.size(if (index == selectedIndex) 18.dp else 7.dp, 7.dp)
+                            .clip(RoundedCornerShape(999.dp))
+                            .background(if (index == selectedIndex) ImmersiveAccent else Color.White.copy(alpha = 0.35f)),
+                    )
+                }
+            }
         }
         Column(
             modifier = Modifier
@@ -327,12 +354,12 @@ private fun ImmersiveContinueCard(
     onDelete: (Boolean) -> Unit,
     modifier: Modifier,
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(20.dp)
     var focused by remember { mutableStateOf(false) }
-    Row(
+    Column(
         modifier = modifier
             .historyDeleteActions(onDelete)
-            .width(218.dp)
+            .width(264.dp)
             .border(
                 width = if (focused) 3.dp else 1.dp,
                 color = if (focused) ImmersiveAccent else ImmersiveBorder,
@@ -342,34 +369,33 @@ private fun ImmersiveContinueCard(
             .background(ImmersiveSurface)
             .onFocusChanged { focused = it.isFocused || it.hasFocus }
             .clickable(role = Role.Button, onClick = onClick),
-        verticalAlignment = Alignment.CenterVertically,
     ) {
-        ImmersiveThumbnail(
-            imageUrl = item.posterUrl,
-            useDoubanHeaders = false,
-            title = item.movieName,
-            modifier = Modifier.width(102.dp).aspectRatio(1.45f),
-        )
-        Column(
-            modifier = Modifier.weight(1f).padding(horizontal = 10.dp, vertical = 9.dp),
-            verticalArrangement = Arrangement.spacedBy(7.dp),
-        ) {
+        Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
+            ImmersiveThumbnail(item.posterUrl, false, item.movieName, Modifier.matchParentSize())
+            Box(
+                Modifier.align(Alignment.Center).size(48.dp).clip(RoundedCornerShape(999.dp))
+                    .background(ImmersiveAccent.copy(alpha = 0.92f)),
+                contentAlignment = Alignment.Center,
+            ) { Text("▶", color = Color.White, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Black) }
+            val pct = if (item.durationMs > 0) item.progressPercent.coerceIn(0, 100) else 0
+            Box(Modifier.align(Alignment.BottomStart).fillMaxWidth().height(4.dp).background(Color.White.copy(alpha = 0.25f))) {
+                Box(Modifier.fillMaxWidth(pct / 100f).height(4.dp).background(ImmersiveAccent))
+            }
             Text(
-                text = item.movieName,
-                color = ImmersiveText,
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                text = formatPlaybackPosition(item.positionMs),
+                modifier = Modifier.align(Alignment.BottomEnd).padding(8.dp)
+                    .clip(RoundedCornerShape(6.dp)).background(Color.Black.copy(alpha = 0.65f))
+                    .padding(horizontal = 6.dp, vertical = 2.dp),
+                color = Color.White, style = MaterialTheme.typography.labelSmall,
             )
-            val episode = item.episodeTitle.ifBlank { "第 ${item.episodeIndex + 1} 集" }
-            val progress = if (item.durationMs > 0) "${item.progressPercent}%" else formatPlaybackPosition(item.positionMs)
+        }
+        Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(item.movieName, color = ImmersiveText, style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Text(
-                text = "$episode · $progress",
-                color = ImmersiveMuted,
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
+                text = item.episodeTitle.ifBlank { "第 ${item.episodeIndex + 1} 集" },
+                color = ImmersiveMuted, style = MaterialTheme.typography.labelSmall,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
             )
         }
     }
@@ -399,8 +425,6 @@ internal fun ImmersiveCatalogSection(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.width(4.dp).height(22.dp).clip(RoundedCornerShape(2.dp)).background(ImmersiveAccent))
-            Spacer(Modifier.width(8.dp))
             Text(
                 text = title,
                 color = ImmersiveText,
@@ -411,7 +435,7 @@ internal fun ImmersiveCatalogSection(
                 Spacer(Modifier.width(16.dp))
                 Row(
                     modifier = Modifier.weight(1f).horizontalScroll(rememberScrollState())
-                        .clip(RoundedCornerShape(8.dp)).background(ImmersiveSurface).padding(3.dp).focusGroup(),
+                        .padding(3.dp).focusGroup(),
                     horizontalArrangement = Arrangement.End,
                 ) {
                     ImmersiveTab("推荐", selectedTab == null) { onTab(null) }
@@ -488,7 +512,7 @@ private fun ImmersiveTab(
     selected: Boolean,
     onClick: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(8.dp)
+    val shape = RoundedCornerShape(999.dp)
     var focused by remember { mutableStateOf(false) }
     Text(
         text = label,
@@ -500,10 +524,10 @@ private fun ImmersiveTab(
                 shape = shape,
             )
             .clip(shape)
-            .background(if (selected) ImmersiveAccent else Color.Transparent)
+            .background(if (selected) ImmersiveAccent else ImmersiveCapsule)
             .onFocusChanged { focused = it.isFocused || it.hasFocus }
             .selectable(selected = selected, role = Role.Tab, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 8.dp),
+            .padding(horizontal = 16.dp, vertical = 9.dp),
         color = if (selected) Color.White else if (focused) ImmersiveAccent else ImmersiveMuted,
         style = MaterialTheme.typography.labelMedium,
         fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
@@ -519,7 +543,7 @@ internal fun ImmersivePosterCard(
     modifier: Modifier = Modifier,
     showSubtitle: Boolean = false,
 ) {
-    val shape = RoundedCornerShape(16.dp)
+    val shape = RoundedCornerShape(18.dp)
     var focused by remember { mutableStateOf(false) }
     Column(
         modifier = modifier
@@ -544,14 +568,16 @@ internal fun ImmersivePosterCard(
         ) {
             ImmersiveThumbnail(item.imageUrl, item.useDoubanHeaders, item.title, Modifier.matchParentSize())
             if (item.status.isNotBlank()) {
+                val rating = item.status.contains("豆瓣") || item.status.firstOrNull()?.isDigit() == true
                 Text(
-                    text = item.status,
-                    modifier = Modifier.align(Alignment.BottomCenter).fillMaxWidth()
-                        .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xDB101416))))
-                        .padding(horizontal = 6.dp, vertical = 8.dp),
+                    text = item.status.removePrefix("豆瓣 "),
+                    modifier = Modifier.align(Alignment.TopStart).padding(8.dp)
+                        .clip(RoundedCornerShape(8.dp))
+                        .background(if (rating) ImmersiveRating else ImmersiveCapsule.copy(alpha = 0.85f))
+                        .padding(horizontal = 7.dp, vertical = 3.dp),
                     color = Color.White,
                     style = MaterialTheme.typography.labelSmall,
-                    textAlign = TextAlign.Center,
+                    fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -584,11 +610,7 @@ internal fun ImmersivePosterCard(
 
 @Composable
 private fun ImmersiveSectionTitle(title: String) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Box(Modifier.width(4.dp).height(22.dp).clip(RoundedCornerShape(2.dp)).background(ImmersiveAccent))
-        Spacer(Modifier.width(8.dp))
-        Text(title, color = ImmersiveText, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
-    }
+    Text(title, color = ImmersiveText, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Black)
 }
 
 @Composable
